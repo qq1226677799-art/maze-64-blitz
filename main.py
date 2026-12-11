@@ -1,7 +1,8 @@
-import sys
+import sys, os
 from collections import deque
 def solve():
-    data=sys.stdin.read().splitlines()
+    i=os.listdir('/input')[0]
+    data=open('/input/'+i).read().splitlines()
     if not data: return
     t=int(data[0].strip()); idx=1; out=[]
     for _ in range(t):
@@ -26,5 +27,5 @@ def solve():
             if c>0 and grid[r][c-1]!='#' and dist[u-1]<0: dist[u-1]=nd; q.append(u-1)
             if c+1<C and grid[r][c+1]!='#' and dist[u+1]<0: dist[u+1]=nd; q.append(u+1)
         out.append(str(dist[e]))
-    sys.stdout.write('\n'.join(out))
+    open('/output/'+i[:-3]+'.out','w').write('\n'.join(out)+'\n')
 if __name__=='__main__': solve()
